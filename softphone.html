@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Simple CTI Softphone</title>
+    <style>
+      body { font-family: Arial, sans-serif; padding: 12px; }
+      input { padding: 6px; margin-bottom: 8px; width: 200px; }
+      button { padding: 8px 12px; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <h2>Simple CTI Softphone</h2>
+
+    <input id="phone" placeholder="Enter phone number" />
+
+    <br>
+    <button onclick="dial()">📞 Call with Teams</button>
+
+    <script>
+      function dial() {
+        const num = document.getElementById("phone").value;
+
+        if (!num) {
+          alert("Enter a phone number first!");
+          return;
+        }
+
+        // Teams Desktop Deep Link
+        const teamsDeepLink = `msteams://call/${num}`;
+
+        // Teams Web Dialer fallback
+        const teamsWebLink = `https://teams.microsoft.com/l/call/0/0?users=tel:${num}`;
+
+        // Attempt desktop call
+        window.location.href = teamsDeepLink;
+
+        // Fallback to Teams web dialer
+        setTimeout(() => {
+          window.open(teamsWebLink, "_blank");
+        }, 400);
+      }
+    </script>
+  </body>
+</html>
